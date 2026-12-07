@@ -1,0 +1,27 @@
+# Cabal / Stack build output
+dist-newstyle/
+dist/
+.stack-work/
+
+# GHC intermediate artifacts
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.hie
+*.prof
+*.aux
+*.hp
+*.eventlog
+
+# Local tooling
+cabal.project.local
+cabal.project.local~
+.ghc.environment.*
+*.cabal.lock
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*~

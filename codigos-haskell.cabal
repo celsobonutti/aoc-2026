@@ -1,0 +1,38 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.38.3.
+--
+-- see: https://github.com/sol/hpack
+
+name:               codigos-haskell
+version:            0.1.0.0
+license:            BSD-3-Clause
+license-file:       LICENSE
+author:             Celso Bonutti
+maintainer:         i.am@cel.so
+build-type:         Simple
+extra-doc-files:
+      CHANGELOG.md
+
+executable codigos-haskell
+    main-is: Main.hs
+    other-modules:
+          Exercise
+          Exercises.DayOne
+          Exercises.DayThree
+          Exercises.DayTwo
+    build-depends:
+          base >=4.22.0.0 && <4.23
+        , containers
+        , data-clist
+        , matrix
+        , mtl
+        , parsec
+        , text
+    hs-source-dirs:
+          app
+    default-extensions:
+          MultilineStrings
+          OverloadedStrings
+    ghc-options: -Wall
+    default-language: GHC2024

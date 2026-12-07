@@ -1,0 +1,33 @@
+spec-version: 0.36.0
+
+name:           codigos-haskell
+version:        0.1.0.0
+license:        BSD-3-Clause
+license-file:   LICENSE
+author:         Celso Bonutti
+maintainer:     i.am@cel.so
+build-type:     Simple
+
+extra-doc-files:
+  - CHANGELOG.md
+
+ghc-options:
+  - -Wall
+
+default-extensions:
+  - MultilineStrings
+  - OverloadedStrings
+
+executables:
+  codigos-haskell:
+    main: Main.hs
+    source-dirs: app
+    dependencies:
+      - base ^>=4.22.0.0
+      - containers
+      - matrix
+      - text
+      - parsec
+      - data-clist
+      - mtl
+    language: GHC2024
