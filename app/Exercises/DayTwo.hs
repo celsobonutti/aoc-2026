@@ -1,4 +1,4 @@
-module Exercises.DayTwo where
+module Exercises.DayTwo (answer) where
 
 import Data.Functor (($>))
 import Data.Map (Map)
