@@ -25,9 +25,11 @@ executables:
     dependencies:
       - base ^>=4.22.0.0
       - containers
+      - extra
       - matrix
       - text
       - parsec
       - data-clist
       - mtl
+      - vector
     language: GHC2024

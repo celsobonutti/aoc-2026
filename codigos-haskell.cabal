@@ -25,10 +25,12 @@ executable codigos-haskell
           base >=4.22.0.0 && <4.23
         , containers
         , data-clist
+        , extra
         , matrix
         , mtl
         , parsec
         , text
+        , vector
     hs-source-dirs:
           app
     default-extensions:
