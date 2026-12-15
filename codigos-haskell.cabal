@@ -1,6 +1,6 @@
 cabal-version: 2.2
 
--- This file has been generated from package.yaml by hpack version 0.38.3.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -17,7 +17,9 @@ extra-doc-files:
 executable codigos-haskell
     main-is: Main.hs
     other-modules:
+          Color
           Exercise
+          Exercises.DayFour
           Exercises.DayOne
           Exercises.DayThree
           Exercises.DayTwo
@@ -36,5 +38,6 @@ executable codigos-haskell
     default-extensions:
           MultilineStrings
           OverloadedStrings
+          OverloadedRecordDot
     ghc-options: -Wall
     default-language: GHC2024

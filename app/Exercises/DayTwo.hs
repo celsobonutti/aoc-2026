@@ -1,11 +1,12 @@
 module Exercises.DayTwo (answer) where
 
-import Data.Functor (($>))
+import Color (Color (..))
+import Color qualified as Color
 import Data.Map (Map)
 import Data.Map qualified as Map
 import Data.Text (Text)
 import Exercise
-import Text.Parsec (char, choice, many1)
+import Text.Parsec (many1)
 import Text.Parsec.Text (Parser)
 
 answer :: Exercise
@@ -18,15 +19,6 @@ answer =
         }
 
 type Input = [Color]
-
-data Color
-    = Red
-    | Orange
-    | Yellow
-    | Green
-    | Blue
-    | Violet
-    deriving (Show, Eq, Ord, Enum)
 
 first :: Input -> Int
 first = snd . foldl (\(oldColor, accum) newColor -> (newColor, accum + diff oldColor newColor)) (Red, 0)
@@ -46,18 +38,7 @@ second :: Input -> Int
 second = subtract 5 . Map.foldl (\acc c -> acc + c * 6) 0 . count
 
 parser :: Parser Input
-parser = many1 parseColor
-
-parseColor :: Parser Color
-parseColor =
-    choice
-        [ char 'r' $> Red
-        , char 'o' $> Orange
-        , char 'y' $> Yellow
-        , char 'g' $> Green
-        , char 'b' $> Blue
-        , char 'v' $> Violet
-        ]
+parser = many1 Color.parser
 
 input :: Text
 input = "vvbbyobvroovbrvbyvrbbovobrybvbrvoyorrvbrvroybyoyyvyvrooyoyrobrrrboyvorybybyvbobyoyyvboybbrrobvboyorrovyyobrybovbovrvbvbvvbboyrbvyrbvvoybybvbrobyvvrvovooyyboovybbvyrbovrvyvvbvvvvbrboborvrbbvvbybovoryoboobyvvyvbvryyoooorbovbovorbrbrybrovbrbbyvrbbvbbyvboororrbobbyororryrovbobbovobyroybryvvybbbrybvobyvoyyrrbrvbroovryoybroybvybbbbryvoborbvbboovboovrrvvbbyorbboyvroorobyobyovyrboboyvbvyrvroyyvyvvovrvvvbbvbbbbvbobvvrbroyooryobvoyvyovroyybvyyyoovvborbobyrorrbrryvyyyvovvvyvbbyrrvoybobyrobobbobvyovvryvvbbobrrbrbyybooorbboybbrryvvrbbbovyyvvbboobbrvrvobvyvvvrvbrrvvyobyvvrbboyoobobyvyybvoyoobrbvbrrvrbrvbyyyyvrrbyovovvbobyoobvoyrryrryorvrvvbboboyyvobrvybvovovbryyyoobrvrybbryrrbrorvvrvoorbboyooyrvboyooooyoyrorboybbbbbbyvvrrrovbyybvryoryovvvrbbbbrbrryooryryobvbvvvybbbbrrrrbbooobrbyobybbboyoryrvobryboyvbryorrbryoyrrvoyyvbvoyvbvyoyvrbooorvbryoooorvrobobbbrybyvyovvoyyyvoboybyorrooyyvvvobyoybovvborrvyvvbbyvybryooobyvyobbyrbv"

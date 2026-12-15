@@ -17,6 +17,7 @@ ghc-options:
 default-extensions:
   - MultilineStrings
   - OverloadedStrings
+  - OverloadedRecordDot
 
 executables:
   codigos-haskell:
