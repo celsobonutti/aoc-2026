@@ -18,8 +18,11 @@ answer =
         { input
         , parser
         , first
-        , second = id
+        , second
         }
+
+second :: Input -> Int
+second = process . concat
 
 first :: Input -> Int
 first = sum . fmap process
