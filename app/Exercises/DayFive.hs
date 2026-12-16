@@ -39,8 +39,8 @@ apply (Append x) y = read $ show y <> show x
 apply (Multiply x) y = y * x
 apply (Divide x) y = y `div` x
 apply (Replace x y) state = replace x y state
-apply Oct state = read $ toOctal state
-apply Bksp state = bksp state
+apply Oct state = toOctal state
+apply Bksp state = state `div` 10
 
 generate :: Int -> [a] -> [[a]]
 generate n x = [1 .. n] >>= flip replicateM x
@@ -48,28 +48,13 @@ generate n x = [1 .. n] >>= flip replicateM x
 replace :: Int -> Int -> Int -> Int
 replace x y state = read $ Text.unpack $ Text.replace (Text.show x) (Text.show y) $ Text.show state
 
-toOctal :: Int -> String
-toOctal 0 = "0"
-toOctal x =
-    fst $
-        foldr step ("", x) (largestPowerOf8 x)
+toOctal :: Int -> Int
+toOctal n = go n 0 1
   where
-    step _ (acc, 0) = (acc ++ "0", 0)
-    step p (acc, r) = (acc ++ show (r `div` p), r `rem` p)
-
-largestPowerOf8 :: Int -> [Int]
-largestPowerOf8 x = [n | n <- [0 .. x], isPowerOf8 n]
-  where
-    isPowerOf8 y
-        | y == 1 = True
-        | y == 8 = True
-        | y < 8 = False
-        | otherwise = if y `rem` 8 == 0 then isPowerOf8 (y `div` 8) else False
-
-bksp :: Int -> Int
-bksp x
-    | x < 10 = 0
-    | otherwise = read $ Text.unpack $ Text.init $ Text.show $ x
+    go 0 acc _ = acc
+    go m acc p =
+        let (q, r) = m `divMod` 8
+         in go q (acc + r * p) (p * 10)
 
 type Input = [Action]
 
