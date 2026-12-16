@@ -19,6 +19,7 @@ executable codigos-haskell
     other-modules:
           Color
           Exercise
+          Exercises.DayFive
           Exercises.DayFour
           Exercises.DayOne
           Exercises.DayThree
